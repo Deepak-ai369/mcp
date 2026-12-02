@@ -107,7 +107,7 @@ test("invalid frames and lifecycle never reach the server", async (t) => {
   assert.equal(early.code, 0, "a lifecycle refusal is not fatal");
   assert.equal(early.responses[0].error.data.category, "lifecycle");
   assert.equal(fixture.requests.length, 0);
-  for (const env of [{ PROOFLINE_TOKEN: "" }, { PROOFLINE_BASE_URL: "http://example.com" }, { PROOFLINE_BASE_URL: "https://user:private-upstream-canary@example.com" }]) {
+  for (const env of [{ PROOFLINE_TOKEN: "" }, { PROOFLINE_TOKEN: "token\u20ac" }, { PROOFLINE_TOKEN: "t\u00f6ken" }, { PROOFLINE_TOKEN: "to\u2019ken" }, { PROOFLINE_BASE_URL: "http://example.com" }, { PROOFLINE_BASE_URL: "https://user:private-upstream-canary@example.com" }]) {
     const outcome = await run(fixture.origin, "", env);
     assert.equal(outcome.code, 1);
     assert.equal(outcome.responses.length, 0);
