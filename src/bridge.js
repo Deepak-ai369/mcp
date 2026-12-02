@@ -19,7 +19,10 @@ class BridgeError extends Error {
 
 export function configuration(env) {
   const token = env.PROOFLINE_TOKEN;
-  if (!token || /[\s\x00-\x1f\x7f]/u.test(token)) {
+  // A bearer token is visible ASCII. Anything else (a pasted smart quote, "€", an
+  // emoji) cannot be sent in an HTTP header, so refuse it here instead of letting
+  // every request fail later as a vague transport error.
+  if (!token || !/^[\x21-\x7e]+$/u.test(token)) {
     throw new BridgeError("configuration: set PROOFLINE_TOKEN");
   }
   const raw = env.PROOFLINE_BASE_URL ?? "https://proofline.sh";
